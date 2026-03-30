@@ -1,0 +1,220 @@
+import type {
+  HomeDashboard,
+  InsightCardModel,
+  MemoryItemSummary,
+  SearchResponse,
+  SettingsSnapshot,
+  TopicCardModel,
+} from "@/shared/model/contracts";
+
+/**
+ * 基础演示数据。
+ * 这一层只放首页、搜索、主题和建议卡片会用到的“浅数据”。
+ */
+export const homeFeedTaskItems: MemoryItemSummary[] = [
+  {
+    id: "m-1001",
+    title: "Q2 增长会纪要",
+    sourceType: "audio",
+    processingMode: "task",
+    summary: "李明承诺周五前交第一版方案，预算上限 30 万，需补齐供应商报价。",
+    topicName: "Q2 增长项目",
+    updatedAt: "2026-03-26T10:20:00+08:00",
+    keyFields: ["负责人：李明", "截止：周五", "预算：30 万"],
+    nextAction: "补齐供应商报价并生成待办。",
+  },
+  {
+    id: "m-1002",
+    title: "3 月报销提醒",
+    sourceType: "image",
+    processingMode: "task",
+    summary: "发票显示 3 月 31 日前完成报销，金额与审批单已经对齐。",
+    topicName: "3 月报销",
+    updatedAt: "2026-03-25T18:40:00+08:00",
+    keyFields: ["报销截止：3 月 31 日", "金额：1,248 元"],
+    nextAction: "生成提醒并核对附件。",
+  },
+];
+
+export const homeFeedInterestItems: MemoryItemSummary[] = [
+  {
+    id: "m-1003",
+    title: "Agent Engineering 访谈摘录",
+    sourceType: "video",
+    processingMode: "interest",
+    summary: "这组材料集中讨论 agent 规划、工具执行和可解释性三条路线。",
+    topicName: "Agent Engineering",
+    updatedAt: "2026-03-26T16:05:00+08:00",
+    keyFields: ["来源：访谈视频", "观点：规划优先"],
+    nextAction: "生成主题简报并提炼跟进方向。",
+  },
+  {
+    id: "m-1004",
+    title: "AI 编码工具文章",
+    sourceType: "web_clip",
+    processingMode: "hybrid",
+    summary: "文章对比了代理式编码工具、补全式工具和 IDE 内协作形态。",
+    topicName: "AI 编码工具",
+    updatedAt: "2026-03-24T12:10:00+08:00",
+    keyFields: ["来源：网页摘录", "模式：混合处理"],
+    nextAction: "挂到主题并等待更多材料归并。",
+  },
+];
+
+export const topicCards: TopicCardModel[] = [
+  {
+    id: "topic-q2-growth",
+    title: "Q2 增长项目",
+    topicMode: "task",
+    topicType: "project",
+    summary: "围绕投放、落地页和周会承诺形成的推进上下文。",
+    itemCount: 12,
+    updateCount: 3,
+    updatedAt: "2026-03-26T10:20:00+08:00",
+    nextAction: "本周先补齐供应商报价与预算确认。",
+  },
+  {
+    id: "topic-agent-engineering",
+    title: "Agent Engineering",
+    topicMode: "interest",
+    topicType: "area",
+    summary: "围绕 agent 规划、工具调用和可解释性演化的长期关注主题。",
+    itemCount: 8,
+    updateCount: 2,
+    updatedAt: "2026-03-26T16:05:00+08:00",
+    nextAction: "整理成主题简报并提炼值得跟进的方向。",
+  },
+  {
+    id: "topic-reimburse",
+    title: "3 月报销",
+    topicMode: "task",
+    topicType: "event",
+    summary: "所有报销单据、审批流和截止时间都聚在一个主题里。",
+    itemCount: 5,
+    updateCount: 1,
+    updatedAt: "2026-03-25T18:40:00+08:00",
+    nextAction: "在 3 月 31 日前发出最后提醒。",
+  },
+];
+
+export const insightCards: InsightCardModel[] = [
+  {
+    id: "insight-01",
+    type: "project",
+    title: "发现一个潜在项目",
+    reason: "最近 7 条记录都围绕 Q2 增长项目，并且出现了相同的负责人和截止时间。",
+    sourceTitles: ["Q2 增长会纪要", "产品 Demo 反馈截图"],
+    actionLabel: "帮我整理",
+    tone: "high",
+  },
+  {
+    id: "insight-02",
+    type: "deadline",
+    title: "这张单据显示 3 月 31 日前报销",
+    reason: "图片里的日期字段已经被抽取，金额与审批单也完成了对齐。",
+    sourceTitles: ["3 月报销提醒"],
+    actionLabel: "先提醒我",
+    tone: "medium",
+  },
+  {
+    id: "insight-03",
+    type: "summary",
+    title: "可以生成一份主题简报",
+    reason: "技术公众号文章、访谈视频和网页摘录都指向同一批 agent 能力演化问题。",
+    sourceTitles: ["Agent Engineering 访谈摘录", "AI 编码工具文章"],
+    actionLabel: "展开看看",
+    tone: "high",
+  },
+];
+
+export const homeDashboard: HomeDashboard = {
+  hero: {
+    title: "先丢进抽屉儿，剩下的我来理",
+    subtitle:
+      "截图、语音、视频、PDF、网页摘录、随手记下的小事，都可以先塞进来。抽屉儿会先替你记住，再判断它是要推进的事，还是值得持续跟踪的话题。",
+  },
+  quickActions: ["写点什么", "扔张图", "塞个 PDF", "丢段语音", "扔个视频", "拖到这儿"],
+  taskFeed: homeFeedTaskItems,
+  interestFeed: homeFeedInterestItems,
+  suggestions: insightCards,
+  topics: topicCards,
+  searchHint: "搜一句你还记得的话，或者直接问抽屉儿",
+};
+
+export const searchIndex: SearchResponse["results"] = [
+  {
+    id: "m-1001",
+    title: "Q2 增长会纪要",
+    sourceType: "audio",
+    processingMode: "task",
+    summary: "李明承诺周五前交第一版方案，预算上限 30 万，需补齐供应商报价。",
+    topicName: "Q2 增长项目",
+    updatedAt: "2026-03-26T10:20:00+08:00",
+    keyFields: ["负责人：李明", "截止：周五", "预算：30 万"],
+    nextAction: "补齐供应商报价并生成待办。",
+    matchReason: "匹配到负责人、截止时间和预算。",
+    matchedSignals: ["李明", "周五", "30 万"],
+    snippet: "李明承诺周五前交第一版方案，预算上限 30 万。",
+    hasDate: true,
+    hasMoney: true,
+    hasContact: true,
+  },
+  {
+    id: "m-1002",
+    title: "3 月报销提醒",
+    sourceType: "image",
+    processingMode: "task",
+    summary: "发票显示 3 月 31 日前完成报销，金额与审批单已经对齐。",
+    topicName: "3 月报销",
+    updatedAt: "2026-03-25T18:40:00+08:00",
+    keyFields: ["报销截止：3 月 31 日", "金额：1,248 元"],
+    nextAction: "生成提醒并核对附件。",
+    matchReason: "匹配到报销截止日期。",
+    matchedSignals: ["3 月 31 日", "报销"],
+    snippet: "3 月 31 日前完成报销。",
+    hasDate: true,
+    hasMoney: true,
+    hasContact: false,
+  },
+  {
+    id: "m-1003",
+    title: "Agent Engineering 访谈摘录",
+    sourceType: "video",
+    processingMode: "interest",
+    summary: "这组材料集中讨论 agent 规划、工具执行和可解释性三条路线。",
+    topicName: "Agent Engineering",
+    updatedAt: "2026-03-26T16:05:00+08:00",
+    keyFields: ["来源：访谈视频", "观点：规划优先"],
+    nextAction: "生成主题简报并提炼跟进方向。",
+    matchReason: "匹配到技术主题和主题概括。",
+    matchedSignals: ["Agent Engineering", "规划优先"],
+    snippet: "这组材料集中讨论 agent 规划、工具执行和可解释性三条路线。",
+    hasDate: false,
+    hasMoney: false,
+    hasContact: false,
+  },
+  {
+    id: "m-1004",
+    title: "AI 编码工具文章",
+    sourceType: "web_clip",
+    processingMode: "hybrid",
+    summary: "文章对比了代理式编码工具、补全式工具和 IDE 内协作形态。",
+    topicName: "AI 编码工具",
+    updatedAt: "2026-03-24T12:10:00+08:00",
+    keyFields: ["来源：网页摘录", "模式：混合处理"],
+    nextAction: "挂到主题并等待更多材料归并。",
+    matchReason: "匹配到 AI 编码工具与主题关联。",
+    matchedSignals: ["AI 编码工具", "主题归并"],
+    snippet: "文章对比了代理式编码工具、补全式工具和 IDE 内协作形态。",
+    hasDate: false,
+    hasMoney: false,
+    hasContact: false,
+  },
+];
+
+export const settingsSnapshot: SettingsSnapshot = {
+  storageMode: "local-first",
+  engineState: "mock",
+  privacyNote: "当前壳层不接入真实引擎，只用于页面和路由联调。",
+  sourceModes: ["文本", "图片", "PDF", "音频", "视频", "网页摘录"],
+};

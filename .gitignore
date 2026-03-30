@@ -1,0 +1,30 @@
+# 系统与编辑器杂项
+.DS_Store
+.idea/
+.vscode/
+
+# Python 运行与测试产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+venv/
+
+# Node 与前端构建产物
+node_modules/
+dist/
+coverage/
+.npm/
+*.tsbuildinfo
+
+# Tauri 与桌面端产物
+src-tauri/target/
+target/
+
+# 本地数据与运行日志
+data/
+tmp/
+*.log

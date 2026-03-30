@@ -1,0 +1,281 @@
+{
+  "raw_assets": [
+    {
+      "id": "raw_asset_001",
+      "type": "text",
+      "storage_path": "data/assets/raw_asset_001.txt",
+      "mime_type": "text/plain",
+      "source_channel": "manual_input",
+      "origin_url": null,
+      "created_at": "2026-03-18T09:30:00+08:00",
+      "sha256": "7c3d41aef1f1b2e8d0f6aa2cf3d6f7e2a6a7d2e4d5a1d9c8b0f3d8c7e6a5b4c3",
+      "size_bytes": 1284,
+      "captured_at": "2026-03-18T09:28:00+08:00",
+      "original_name": "project_meeting_notes.txt"
+    },
+    {
+      "id": "raw_asset_002",
+      "type": "pdf",
+      "storage_path": "data/assets/raw_asset_002.pdf",
+      "mime_type": "application/pdf",
+      "source_channel": "trusted_import",
+      "origin_url": "https://example.com/tech-article",
+      "created_at": "2026-03-19T20:15:00+08:00",
+      "sha256": "4ad1c2b3e4f50718273645f1c2a3b4d5e6f7980a1b2c3d4e5f60718293a4b5c6",
+      "size_bytes": 2145,
+      "captured_at": "2026-03-19T20:10:00+08:00",
+      "original_name": "agent-engineering-clip.pdf"
+    }
+  ],
+  "memory_items": [
+    {
+      "id": "mem_001",
+      "raw_asset_id": "raw_asset_001",
+      "title": "项目推进会：周五前发方案",
+      "summary": "会议里确认了方案、负责人和截止时间，属于事务型记忆。",
+      "content_text": "周五前把方案发给客户，李明负责初稿，王婷补充报价和风险说明。",
+      "working_text": "周五前发方案；负责人：李明；协作：王婷；输出：报价和风险说明。",
+      "item_type": "todo",
+      "processing_mode": "task",
+      "route_confidence": 0.96,
+      "route_reason": "包含明确截止时间、负责人和交付物，事务信号强。",
+      "user_override": null,
+      "status": "active",
+      "confidence": 0.94,
+      "created_at": "2026-03-18T09:31:00+08:00",
+      "updated_at": "2026-03-18T09:32:00+08:00",
+      "captured_at": "2026-03-18T09:28:00+08:00",
+      "archived_at": null
+    },
+    {
+      "id": "mem_002",
+      "raw_asset_id": "raw_asset_002",
+      "title": "Agent Engineering 主题压缩",
+      "summary": "近几条文章都在讨论 agent 编排、评测和 tool runtime。",
+      "content_text": "文章围绕 agent engineering 的编排、评测、工具协议和本地优先架构展开。",
+      "working_text": "本周关注：agent 编排、tool runtime、评测、提示词版本化。",
+      "item_type": "reference",
+      "processing_mode": "interest",
+      "route_confidence": 0.91,
+      "route_reason": "来源是文章摘录，核心价值在持续跟踪和观点归并。",
+      "user_override": null,
+      "status": "active",
+      "confidence": 0.88,
+      "created_at": "2026-03-19T20:16:00+08:00",
+      "updated_at": "2026-03-19T20:18:00+08:00",
+      "captured_at": "2026-03-19T20:10:00+08:00",
+      "archived_at": null
+    }
+  ],
+  "extraction_results": [
+    {
+      "id": "ext_001",
+      "memory_item_id": "mem_001",
+      "extractor_type": "rules",
+      "version": "1.0.0",
+      "payload_json": {
+        "dates": [
+          "2026-03-20"
+        ],
+        "persons": [
+          "李明",
+          "王婷"
+        ],
+        "task_hints": [
+          "发方案",
+          "补充报价",
+          "说明风险"
+        ]
+      },
+      "created_at": "2026-03-18T09:31:10+08:00"
+    },
+    {
+      "id": "ext_002",
+      "memory_item_id": "mem_002",
+      "extractor_type": "llm_structuring",
+      "version": "1.0.0",
+      "payload_json": {
+        "summary_points": [
+          "agent 编排正在从单轮对话走向工作流化",
+          "tool runtime 应该独立于具体模型厂商",
+          "评测和提示词版本化决定可维护性"
+        ]
+      },
+      "created_at": "2026-03-19T20:16:30+08:00"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent_001",
+      "memory_item_id": "mem_001",
+      "entity_type": "date",
+      "value": "周五",
+      "normalized_value": "2026-03-20",
+      "confidence": 0.97,
+      "span_start": 0,
+      "span_end": 2
+    },
+    {
+      "id": "ent_002",
+      "memory_item_id": "mem_001",
+      "entity_type": "person",
+      "value": "李明",
+      "normalized_value": "李明",
+      "confidence": 0.98,
+      "span_start": 11,
+      "span_end": 13
+    },
+    {
+      "id": "ent_003",
+      "memory_item_id": "mem_002",
+      "entity_type": "task_hint",
+      "value": "tool runtime",
+      "normalized_value": "tool_runtime",
+      "confidence": 0.86,
+      "span_start": 20,
+      "span_end": 32
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic_001",
+      "name": "Q2 客户方案推进",
+      "description": "围绕客户方案、报价和交付物的事务型项目。",
+      "topic_mode": "task",
+      "topic_type": "project",
+      "status": "active",
+      "created_at": "2026-03-18T09:31:30+08:00",
+      "updated_at": "2026-03-18T09:32:00+08:00"
+    },
+    {
+      "id": "topic_002",
+      "name": "Agent Engineering",
+      "description": "持续跟踪 agent 编排、评测、工具协议和本地优先架构。",
+      "topic_mode": "interest",
+      "topic_type": "area",
+      "status": "active",
+      "created_at": "2026-03-19T20:16:40+08:00",
+      "updated_at": "2026-03-19T20:18:00+08:00"
+    }
+  ],
+  "memory_topic_links": [
+    {
+      "memory_item_id": "mem_001",
+      "topic_id": "topic_001",
+      "link_reason": "route_match",
+      "confidence": 0.96
+    },
+    {
+      "memory_item_id": "mem_002",
+      "topic_id": "topic_002",
+      "link_reason": "auto_cluster",
+      "confidence": 0.91
+    }
+  ],
+  "action_candidates": [
+    {
+      "id": "act_001",
+      "memory_item_id": "mem_001",
+      "topic_id": "topic_001",
+      "action_type": "reminder",
+      "title": "周五前发送方案",
+      "details": "确认李明输出初稿，王婷补充报价与风险说明后发送给客户。",
+      "due_at": "2026-03-20T18:00:00+08:00",
+      "priority": 90,
+      "status": "new",
+      "evidence_json": {
+        "source_memory_item_id": "mem_001",
+        "trigger": "date_and_task_hint",
+        "facts": [
+          "周五前",
+          "发方案",
+          "李明负责初稿"
+        ]
+      }
+    }
+  ],
+  "insights": [
+    {
+      "id": "ins_001",
+      "topic_id": "topic_001",
+      "insight_type": "deadline_detected",
+      "title": "项目存在明确截止时间",
+      "body": "周五前需要发方案，适合直接生成提醒并进入项目主题页。",
+      "confidence": 0.95,
+      "status": "new",
+      "evidence_json": {
+        "source_memory_item_id": "mem_001",
+        "facts": [
+          "周五前",
+          "发方案"
+        ]
+      },
+      "created_at": "2026-03-18T09:31:40+08:00"
+    },
+    {
+      "id": "ins_002",
+      "topic_id": "topic_002",
+      "insight_type": "digest_ready",
+      "title": "本周技术主题可以压缩成简报",
+      "body": "最近的材料已经能归纳成 agent 编排、tool runtime、评测三条主线。",
+      "confidence": 0.9,
+      "status": "viewed",
+      "evidence_json": {
+        "source_memory_item_id": "mem_002",
+        "facts": [
+          "agent 编排",
+          "tool runtime",
+          "评测"
+        ]
+      },
+      "created_at": "2026-03-19T20:18:20+08:00"
+    }
+  ],
+  "job_runs": [
+    {
+      "id": "job_001",
+      "job_type": "ingest_text",
+      "status": "succeeded",
+      "related_raw_asset_id": "raw_asset_001",
+      "related_memory_item_id": "mem_001",
+      "parent_job_run_id": null,
+      "attempt": 1,
+      "max_attempts": 3,
+      "payload_json": {
+        "source_channel": "manual_input"
+      },
+      "result_json": {
+        "processing_mode": "task",
+        "item_type": "todo"
+      },
+      "error_code": null,
+      "error_message": null,
+      "queued_at": "2026-03-18T09:30:00+08:00",
+      "started_at": "2026-03-18T09:30:02+08:00",
+      "finished_at": "2026-03-18T09:31:00+08:00",
+      "created_at": "2026-03-18T09:30:00+08:00",
+      "updated_at": "2026-03-18T09:31:00+08:00"
+    },
+    {
+      "id": "job_002",
+      "job_type": "insight",
+      "status": "running",
+      "related_raw_asset_id": "raw_asset_002",
+      "related_memory_item_id": "mem_002",
+      "parent_job_run_id": null,
+      "attempt": 1,
+      "max_attempts": 3,
+      "payload_json": {
+        "topic_id": "topic_002"
+      },
+      "result_json": null,
+      "error_code": null,
+      "error_message": null,
+      "queued_at": "2026-03-19T20:16:00+08:00",
+      "started_at": "2026-03-19T20:16:05+08:00",
+      "finished_at": null,
+      "created_at": "2026-03-19T20:16:00+08:00",
+      "updated_at": "2026-03-19T20:18:00+08:00"
+    }
+  ]
+}

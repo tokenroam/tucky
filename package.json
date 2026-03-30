@@ -1,0 +1,17 @@
+{
+  "name": "tucky",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "desktop:dev": "npm --workspace @tucky/desktop run dev",
+    "desktop:build": "npm --workspace @tucky/desktop run build",
+    "desktop:typecheck": "npm --workspace @tucky/desktop run typecheck",
+    "contracts:check": "npm --workspace @tucky/contracts run check",
+    "engine:dev": "cd apps/engine && . .venv/bin/activate && uvicorn tucky_engine.main:app --reload",
+    "engine:test": "PYTHONPATH=apps/engine/src python3 -m unittest discover -s apps/engine/src/tucky_engine/tests -p 'test_*.py'"
+  }
+}

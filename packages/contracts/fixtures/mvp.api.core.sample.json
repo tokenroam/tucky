@@ -1,0 +1,169 @@
+{
+  "health": {
+    "service": "tucky-engine",
+    "version": "0.1.0",
+    "status": "ok",
+    "environment": "local",
+    "uptime_seconds": 18234,
+    "checked_at": "2026-03-27T09:00:00+08:00",
+    "checks": [
+      {
+        "name": "sqlite",
+        "status": "ok",
+        "detail": "app.db 可读写"
+      },
+      {
+        "name": "asset_store",
+        "status": "ok",
+        "detail": "原始资产目录可用"
+      }
+    ]
+  },
+  "ingest_text": {
+    "request": {
+      "text": "周五前把方案发给客户，李明负责初稿，王婷补充报价和风险说明。",
+      "title": "项目推进会摘录",
+      "source_channel": "manual_input",
+      "captured_at": "2026-03-18T09:28:00+08:00",
+      "language": "zh-CN"
+    },
+    "response": {
+      "job_run_id": "job_001",
+      "raw_asset_id": "raw_asset_001",
+      "memory_item_id": "mem_001",
+      "status": "succeeded",
+      "received_at": "2026-03-18T09:30:00+08:00",
+      "message": "文本已入库并完成首轮结构化。"
+    }
+  },
+  "ingest_file": {
+    "request": {
+      "upload_id": "upl_001",
+      "file_name": "agent-engineering-clip.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 398112,
+      "sha256": "4ad1c2b3e4f50718273645f1c2a3b4d5e6f7980a1b2c3d4e5f60718293a4b5c6",
+      "title": "Agent Engineering 文章剪藏",
+      "source_channel": "trusted_import",
+      "captured_at": "2026-03-19T20:10:00+08:00",
+      "origin_url": "https://example.com/tech-article"
+    },
+    "response": {
+      "job_run_id": "job_002",
+      "raw_asset_id": "raw_asset_002",
+      "memory_item_id": "mem_002",
+      "status": "running",
+      "received_at": "2026-03-19T20:16:00+08:00",
+      "message": "文件已接收，正在进行解析和主题压缩。"
+    }
+  },
+  "list_memories": {
+    "request": {
+      "page": 1,
+      "page_size": 20,
+      "filters": {
+        "processing_mode": "task",
+        "has_action_candidate": true
+      },
+      "sort_by": "captured_at",
+      "sort_order": "desc"
+    },
+    "response": {
+      "page": {
+        "page": 1,
+        "page_size": 20,
+        "total": 1,
+        "has_next": false
+      },
+      "items": [
+        {
+          "id": "mem_001",
+          "title": "项目推进会：周五前发方案",
+          "summary": "会议里确认了方案、负责人和截止时间，属于事务型记忆。",
+          "processing_mode": "task",
+          "item_type": "todo",
+          "status": "active",
+          "captured_at": "2026-03-18T09:28:00+08:00",
+          "updated_at": "2026-03-18T09:32:00+08:00",
+          "topic_count": 1,
+          "action_candidate_count": 1,
+          "insight_count": 1,
+          "has_action_candidate": true
+        }
+      ]
+    }
+  },
+  "list_topics": {
+    "request": {
+      "page": 1,
+      "page_size": 10,
+      "filters": {
+        "status": "active",
+        "topic_mode": "interest"
+      }
+    },
+    "response": {
+      "page": {
+        "page": 1,
+        "page_size": 10,
+        "total": 1,
+        "has_next": false
+      },
+      "items": [
+        {
+          "id": "topic_002",
+          "name": "Agent Engineering",
+          "description": "持续跟踪 agent 编排、评测、工具协议和本地优先架构。",
+          "topic_mode": "interest",
+          "topic_type": "area",
+          "status": "active",
+          "created_at": "2026-03-19T20:16:40+08:00",
+          "updated_at": "2026-03-19T20:18:00+08:00",
+          "memory_count": 1,
+          "action_candidate_count": 0,
+          "insight_count": 1
+        }
+      ]
+    }
+  },
+  "list_insights": {
+    "request": {
+      "page": 1,
+      "page_size": 10,
+      "filters": {
+        "status": "new",
+        "insight_type": "deadline_detected"
+      }
+    },
+    "response": {
+      "page": {
+        "page": 1,
+        "page_size": 10,
+        "total": 1,
+        "has_next": false
+      },
+      "items": [
+        {
+          "id": "ins_001",
+          "topic_id": "topic_001",
+          "title": "项目存在明确截止时间",
+          "body": "周五前需要发方案，适合直接生成提醒并进入项目主题页。",
+          "insight_type": "deadline_detected",
+          "status": "new",
+          "confidence": 0.95,
+          "created_at": "2026-03-18T09:31:40+08:00",
+          "evidence": [
+            {
+              "source_type": "memory_item",
+              "source_id": "mem_001",
+              "snippet": "周五前把方案发给客户",
+              "span_start": 0,
+              "span_end": 11,
+              "at": "2026-03-18T09:31:00+08:00"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

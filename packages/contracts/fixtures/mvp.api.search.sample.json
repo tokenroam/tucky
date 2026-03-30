@@ -1,0 +1,209 @@
+{
+  "get_memory_detail": {
+    "response": {
+      "memory_item": {
+        "id": "mem_002",
+        "raw_asset_id": "raw_asset_002",
+        "title": "Agent Engineering 主题压缩",
+        "summary": "近几条文章都在讨论 agent 编排、评测和 tool runtime。",
+        "content_text": "文章围绕 agent engineering 的编排、评测、工具协议和本地优先架构展开。",
+        "working_text": "本周关注：agent 编排、tool runtime、评测、提示词版本化。",
+        "item_type": "reference",
+        "processing_mode": "interest",
+        "route_confidence": 0.91,
+        "route_reason": "来源是文章摘录，核心价值在持续跟踪和观点归并。",
+        "user_override": null,
+        "status": "active",
+        "confidence": 0.88,
+        "created_at": "2026-03-19T20:16:00+08:00",
+        "updated_at": "2026-03-19T20:18:00+08:00",
+        "captured_at": "2026-03-19T20:10:00+08:00",
+        "archived_at": null
+      },
+      "raw_asset": {
+        "id": "raw_asset_002",
+        "type": "pdf",
+        "storage_path": "data/assets/raw_asset_002.pdf",
+        "mime_type": "application/pdf",
+        "source_channel": "trusted_import",
+        "origin_url": "https://example.com/tech-article",
+        "created_at": "2026-03-19T20:15:00+08:00",
+        "sha256": "4ad1c2b3e4f50718273645f1c2a3b4d5e6f7980a1b2c3d4e5f60718293a4b5c6",
+        "size_bytes": 2145,
+        "captured_at": "2026-03-19T20:10:00+08:00",
+        "original_name": "agent-engineering-clip.pdf"
+      },
+      "extraction_results": [
+        {
+          "id": "ext_002",
+          "memory_item_id": "mem_002",
+          "extractor_type": "llm_structuring",
+          "version": "1.0.0",
+          "payload_json": {
+            "summary_points": [
+              "agent 编排正在从单轮对话走向工作流化",
+              "tool runtime 应该独立于具体模型厂商",
+              "评测和提示词版本化决定可维护性"
+            ]
+          },
+          "created_at": "2026-03-19T20:16:30+08:00"
+        }
+      ],
+      "entities": [
+        {
+          "id": "ent_003",
+          "memory_item_id": "mem_002",
+          "entity_type": "task_hint",
+          "value": "tool runtime",
+          "normalized_value": "tool_runtime",
+          "confidence": 0.86,
+          "span_start": 20,
+          "span_end": 32
+        }
+      ],
+      "topics": [
+        {
+          "id": "topic_002",
+          "name": "Agent Engineering",
+          "description": "持续跟踪 agent 编排、评测、工具协议和本地优先架构。",
+          "topic_mode": "interest",
+          "topic_type": "area",
+          "status": "active",
+          "created_at": "2026-03-19T20:16:40+08:00",
+          "updated_at": "2026-03-19T20:18:00+08:00"
+        }
+      ],
+      "memory_topic_links": [
+        {
+          "memory_item_id": "mem_002",
+          "topic_id": "topic_002",
+          "link_reason": "auto_cluster",
+          "confidence": 0.91
+        }
+      ],
+      "action_candidates": [],
+      "insights": [
+        {
+          "id": "ins_002",
+          "topic_id": "topic_002",
+          "insight_type": "digest_ready",
+          "title": "本周技术主题可以压缩成简报",
+          "body": "最近的材料已经能归纳成 agent 编排、tool runtime、评测三条主线。",
+          "confidence": 0.9,
+          "status": "viewed",
+          "evidence_json": {
+            "source_memory_item_id": "mem_002",
+            "facts": [
+              "agent 编排",
+              "tool runtime",
+              "评测"
+            ]
+          },
+          "created_at": "2026-03-19T20:18:20+08:00"
+        }
+      ],
+      "job_runs": [
+        {
+          "id": "job_002",
+          "job_type": "insight",
+          "status": "running",
+          "related_raw_asset_id": "raw_asset_002",
+          "related_memory_item_id": "mem_002",
+          "parent_job_run_id": null,
+          "attempt": 1,
+          "max_attempts": 3,
+          "payload_json": {
+            "topic_id": "topic_002"
+          },
+          "result_json": null,
+          "error_code": null,
+          "error_message": null,
+          "queued_at": "2026-03-19T20:16:00+08:00",
+          "started_at": "2026-03-19T20:16:05+08:00",
+          "finished_at": null,
+          "created_at": "2026-03-19T20:16:00+08:00",
+          "updated_at": "2026-03-19T20:18:00+08:00"
+        }
+      ]
+    }
+  },
+  "search": {
+    "request": {
+      "query": "最近我存的技术公众号文章都在讲什么",
+      "intent": "theme_summary",
+      "page": 1,
+      "page_size": 10,
+      "filters": {
+        "processing_mode": "interest",
+        "item_type": "reference",
+        "topic_mode": "interest"
+      },
+      "include_topics": true,
+      "include_insights": true
+    },
+    "response": {
+      "page": {
+        "page": 1,
+        "page_size": 10,
+        "total": 2,
+        "has_next": false
+      },
+      "intent": "theme_summary",
+      "query": "最近我存的技术公众号文章都在讲什么",
+      "hits": [
+        {
+          "kind": "memory",
+          "id": "mem_002",
+          "title": "Agent Engineering 主题压缩",
+          "summary": "近几条文章都在讨论 agent 编排、评测和 tool runtime。",
+          "score": 0.98,
+          "matched_snippets": [
+            "agent 编排",
+            "tool runtime",
+            "评测"
+          ],
+          "matched_fields": [
+            "summary",
+            "working_text"
+          ],
+          "evidence": [
+            {
+              "source_type": "memory_item",
+              "source_id": "mem_002",
+              "snippet": "本周关注：agent 编排、tool runtime、评测、提示词版本化。",
+              "span_start": 0,
+              "span_end": 33,
+              "at": "2026-03-19T20:18:00+08:00"
+            }
+          ],
+          "processing_mode": "interest",
+          "item_type": "reference",
+          "status": "active",
+          "topic_ids": [
+            "topic_002"
+          ],
+          "has_action_candidate": false
+        },
+        {
+          "kind": "topic",
+          "id": "topic_002",
+          "title": "Agent Engineering",
+          "summary": "持续跟踪 agent 编排、评测、工具协议和本地优先架构。",
+          "score": 0.95,
+          "matched_snippets": [
+            "agent 编排",
+            "工具协议"
+          ],
+          "matched_fields": [
+            "name",
+            "description"
+          ],
+          "evidence": [],
+          "topic_mode": "interest",
+          "topic_type": "area",
+          "status": "active"
+        }
+      ]
+    }
+  }
+}
